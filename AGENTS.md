@@ -1,3 +1,41 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+OpenClaw is a multi-channel AI gateway that routes messages between messaging platforms (WhatsApp, Telegram, Discord, Slack, Signal, iMessage, etc.) and AI providers. It runs as a local gateway (menubar app on macOS or CLI daemon) that connects to configured channels and processes messages through an agent pipeline.
+
+## Architecture
+
+- **Entry point:** `src/entry.ts` → CLI program (`src/cli/`) → commands (`src/commands/`)
+- **Gateway:** `src/gateway/` orchestrates the core message loop — receives messages from channels, runs them through the agent pipeline (`src/agents/`), and sends responses back
+- **Channels (built-in):** `src/telegram/`, `src/discord/`, `src/slack/`, `src/signal/`, `src/imessage/`, `src/web/` (WhatsApp via Baileys), `src/channels/` (shared routing)
+- **Channels (extensions):** `extensions/*` — each is a pnpm workspace package using the plugin SDK (`src/plugin-sdk/`)
+- **Providers:** `src/providers/` — AI model provider integrations
+- **Config:** `src/config/` — reads from `~/.openclaw/openclaw.json` + env vars
+- **Apps:** `apps/macos/` (SwiftUI menubar), `apps/ios/` (Swift), `apps/android/` (Kotlin)
+- **Web UI:** `ui/` — dashboard/control panel (separate workspace package)
+- **Skills/Tools:** `skills/` — 50+ agent tools/capabilities
+- **Monorepo:** pnpm workspaces — root + `ui/`, `packages/*`, `extensions/*`
+
+## Quick Reference Commands
+
+| Task | Command |
+|------|---------|
+| Install deps | `pnpm install` |
+| Build | `pnpm build` |
+| Type-check | `pnpm tsgo` |
+| Lint + format + typecheck | `pnpm check` |
+| Format check | `pnpm format` |
+| Format fix | `pnpm format:fix` |
+| Run all tests | `pnpm test` |
+| Run a single test file | `pnpm test src/utils.test.ts` |
+| Run tests matching a name | `pnpm test -t "pattern"` |
+| Test coverage | `pnpm test:coverage` |
+| Run CLI in dev | `pnpm openclaw ...` or `pnpm dev` |
+| Commit (scoped) | `scripts/committer "<msg>" <file...>` |
+
 # Repository Guidelines
 
 - Repo: https://github.com/openclaw/openclaw
